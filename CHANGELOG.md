@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.5.1](https://github.com/margelo/nitro-sqlite/compare/v10.5.0...v10.5.1) (2026-12-05)
+
+
+### 🐛 Bug Fixes
+
+* ship a README with the react-native-nitro-sqlite package ([#647](https://github.com/margelo/nitro-sqlite/issues/647)) ([766a2e7](https://github.com/margelo/nitro-sqlite/commit/766a2e797d0f4562545aa8c84aa53379396ce61e))
+
 ## [10.5.0](https://github.com/margelo/react-native-nitro-sqlite/compare/v10.4.0...v10.5.0) (2026-12-01)
 
 
