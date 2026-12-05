@@ -69,7 +69,7 @@
     },
     "example": {
       "name": "react-native-nitro-sqlite-example",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "dependencies": {
         "@craftzdog/react-native-buffer": "^6.1.2",
         "@mikro-orm/core": "7.2.13",
@@ -86,12 +86,12 @@
         "react": "19.3.1",
         "react-native": "0.88.1",
         "react-native-nitro-modules": "*",
-        "react-native-nitro-sqlite": "10.5.0",
-        "react-native-nitro-sqlite-drizzle": "10.5.0",
-        "react-native-nitro-sqlite-kysely": "10.5.0",
-        "react-native-nitro-sqlite-mikro-orm": "10.5.0",
-        "react-native-nitro-sqlite-typeorm": "10.5.0",
-        "react-native-nitro-sqlite-vec": "10.5.0",
+        "react-native-nitro-sqlite": "10.5.1",
+        "react-native-nitro-sqlite-drizzle": "10.5.1",
+        "react-native-nitro-sqlite-kysely": "10.5.1",
+        "react-native-nitro-sqlite-mikro-orm": "10.5.1",
+        "react-native-nitro-sqlite-typeorm": "10.5.1",
+        "react-native-nitro-sqlite-vec": "10.5.1",
         "react-native-quick-base64": "^3.0.1",
         "react-native-quick-crypto": "^1.1.8",
         "react-native-safe-area-context": "^5.10.1",
@@ -165,7 +165,7 @@
         "react-native-nitro-modules": "0.37.2",
         "react-native-nitro-sqlite": "workspace:*",
         "react-native-nitro-sqlite-drizzle": "workspace:*",
-        "react-native-nitro-sqlite-typeorm": "10.5.0",
+        "react-native-nitro-sqlite-typeorm": "10.5.1",
         "react-native-nitro-sqlite-vec": "workspace:*",
         "readable-stream": "^4.7.0",
         "reflect-metadata": "^0.2.2",
@@ -186,7 +186,7 @@
     },
     "packages/react-native-nitro-sqlite": {
       "name": "react-native-nitro-sqlite",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "devDependencies": {
         "@react-native/jest-preset": "0.88.1",
         "@types/better-sqlite3": "^9.6.0",
@@ -214,13 +214,13 @@
     },
     "packages/react-native-nitro-sqlite-drizzle": {
       "name": "react-native-nitro-sqlite-drizzle",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "devDependencies": {
         "babel-plugin-inline-import": "3.0.0",
         "drizzle-kit": "0.31.11",
         "drizzle-orm": "0.45.4",
         "react": "19.3.1",
-        "react-native-nitro-sqlite": "10.5.0",
+        "react-native-nitro-sqlite": "10.5.1",
         "typescript": "^5.8.3",
       },
       "peerDependencies": {
@@ -231,13 +231,13 @@
     },
     "packages/react-native-nitro-sqlite-kysely": {
       "name": "react-native-nitro-sqlite-kysely",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "dependencies": {
         "kysely-generic-sqlite": "^2.0.1",
       },
       "devDependencies": {
         "kysely": "0.29.9",
-        "react-native-nitro-sqlite": "10.5.0",
+        "react-native-nitro-sqlite": "10.5.1",
       },
       "peerDependencies": {
         "kysely": "^0.29.9",
@@ -246,15 +246,15 @@
     },
     "packages/react-native-nitro-sqlite-mikro-orm": {
       "name": "react-native-nitro-sqlite-mikro-orm",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "dependencies": {
         "kysely-generic-sqlite": "^2.0.1",
-        "react-native-nitro-sqlite-kysely": "10.5.0",
+        "react-native-nitro-sqlite-kysely": "10.5.1",
       },
       "devDependencies": {
         "@mikro-orm/sql": "7.2.13",
         "kysely": "0.29.9",
-        "react-native-nitro-sqlite": "10.5.0",
+        "react-native-nitro-sqlite": "10.5.1",
       },
       "peerDependencies": {
         "@mikro-orm/sql": "~7.2.13",
@@ -264,10 +264,10 @@
     },
     "packages/react-native-nitro-sqlite-typeorm": {
       "name": "react-native-nitro-sqlite-typeorm",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "devDependencies": {
         "react-native-builder-bob": "^0.44.1",
-        "react-native-nitro-sqlite": "10.5.0",
+        "react-native-nitro-sqlite": "10.5.1",
         "typeorm": "1.1.2",
       },
       "peerDependencies": {
@@ -277,9 +277,9 @@
     },
     "packages/react-native-nitro-sqlite-vec": {
       "name": "react-native-nitro-sqlite-vec",
-      "version": "10.5.0",
+      "version": "10.5.1",
       "devDependencies": {
-        "react-native-nitro-sqlite": "10.5.0",
+        "react-native-nitro-sqlite": "10.5.1",
         "typescript": "^5.8.3",
       },
       "peerDependencies": {
