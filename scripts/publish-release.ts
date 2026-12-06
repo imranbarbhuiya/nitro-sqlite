@@ -55,15 +55,17 @@ export async function publishRelease(version: string): Promise<void> {
   const npmVersion = execFileSync('npm', ['--version'], {
     encoding: 'utf8',
   }).trim()
-  if (prereleaseOnly.size && compareVersions(npmVersion, '11.21.0') < 0)
+  if (compareVersions(npmVersion, '11.21.0') < 0)
     throw new Error(
-      `npm ${npmVersion} cannot move dist-tags with trusted publishing. Use npm 11.21.0 or newer.`,
+      `npm ${npmVersion} cannot stage packages and move dist-tags with trusted publishing. Use npm 11.21.0 or newer.`,
     )
   for (const name of pending) {
     // npm's CLI exchanges GitHub OIDC credentials and records provenance without a publishing token.
+    // A staged version stays private until a maintainer approves it with 2FA on npmjs.com.
     const result = spawnSync(
       'npm',
       [
+        'stage',
         'publish',
         '--access',
         'public',
@@ -82,12 +84,18 @@ export async function publishRelease(version: string): Promise<void> {
     )
     const stderr = result.stderr ?? ''
     process.stderr.write(stderr)
-    // npm hides a new version for several minutes and rejects a second publish of it until then.
+    // npm rejects staging a version again until a maintainer approves or rejects the earlier one.
     const stagedByEarlierAttempt = /previously staged version/.test(stderr)
     if (result.status !== 0 && !stagedByEarlierAttempt)
-      throw new Error(`${name}: npm publish failed.`, { cause: result.error })
+      throw new Error(`${name}: npm stage publish failed.`, {
+        cause: result.error,
+      })
   }
-  // Verify after publishing every package, so npm's processing delays overlap.
+  if (pending.length)
+    console.log(
+      `Approve the staged ${version} packages in npmjs.com's Staged Packages tab.`,
+    )
+  // Verify after staging every package, so one approval covers them all.
   for (const name of pending) await verifyPublication(name, version, commit)
   // Retries tag already published versions too. Each package's trusted publisher needs "Allow npm dist-tag".
   for (const name of prereleaseOnly) {

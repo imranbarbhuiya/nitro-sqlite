@@ -52,7 +52,7 @@ test('publishing validates all packages and publishers before publishing in depe
     result.calls.filter((line) => line.startsWith('npm:')),
     releasePackages.map(
       (name) =>
-        `npm:${name}:publish --access public --provenance --tag latest --workspaces=false --ignore-scripts`,
+        `npm:${name}:stage publish --access public --provenance --tag latest --workspaces=false --ignore-scripts`,
     ),
   )
 })
@@ -83,14 +83,14 @@ test('a prerelease of packages without a stable release publishes to latest and 
   for (const name of reactNativePackages)
     assert.ok(
       npm.includes(
-        `npm:${name}:publish --access public --provenance --tag alpha --workspaces=false --ignore-scripts`,
+        `npm:${name}:stage publish --access public --provenance --tag alpha --workspaces=false --ignore-scripts`,
       ),
       name,
     )
   for (const name of nitroUIPackages)
     assert.ok(
       npm.includes(
-        `npm:${name}:publish --access public --provenance --tag latest --workspaces=false --ignore-scripts`,
+        `npm:${name}:stage publish --access public --provenance --tag latest --workspaces=false --ignore-scripts`,
       ),
       name,
     )
@@ -108,16 +108,10 @@ test('a prerelease of packages without a stable release publishes to latest and 
   )
 })
 
-test('an npm without trusted dist-tag support prevents publishing a prerelease to latest', () => {
-  const result = runPublication(
-    {
-      PUBLISH_TEST_PRERELEASE_LATEST: '11.0.0-alpha.0',
-      PUBLISH_TEST_NPM_VERSION: '11.19.1',
-    },
-    '11.0.0-alpha.1',
-  )
+test('an npm without staged publishing and trusted dist-tag support prevents every upload', () => {
+  const result = runPublication({ PUBLISH_TEST_NPM_VERSION: '11.19.1' })
   assert.notEqual(result.status, 0)
-  assert.match(result.stderr, /npm 11\.19\.1 cannot move dist-tags/)
+  assert.match(result.stderr, /npm 11\.19\.1 cannot stage packages/)
   assert.equal(
     result.calls.some((line) => line.startsWith('npm:')),
     false,
@@ -254,7 +248,10 @@ test('a package without repository metadata prevents publishing any package', ()
 test('other npm publish failures stop before the next package', () => {
   const result = runPublication({ PUBLISH_TEST_CORE_FAILS: '1' })
   assert.notEqual(result.status, 0)
-  assert.match(result.stderr, /react-native-nitro-sqlite: npm publish failed/)
+  assert.match(
+    result.stderr,
+    /react-native-nitro-sqlite: npm stage publish failed/,
+  )
   assert.equal(result.calls.filter((line) => line.startsWith('npm:')).length, 1)
 })
 

@@ -138,7 +138,7 @@ export async function checkTrustedPublishers(
   }
 }
 
-/** Confirm the published version records the selected commit, allowing registry propagation.
+/** Confirm the published version records the selected commit, allowing approval and registry propagation.
  * Registry and connection errors while waiting are retried until the deadline.
  * @throws After 20 minutes if the version is missing or unreadable, or at once if its commit differs.
  */
@@ -148,7 +148,7 @@ export async function verifyPublication(
   commit: string,
   pollMs = 5_000,
 ): Promise<void> {
-  // npm hides a new version while it processes it. 10.3.0 took over a minute and 11.0.0-nitro-v1.0 about four.
+  // A staged version appears after a maintainer approves it, and npm can take several minutes to process it.
   const deadline = Date.now() + 20 * 60_000
   let lastError: unknown
   while (Date.now() < deadline) {
@@ -164,7 +164,7 @@ export async function verifyPublication(
     await new Promise((resolve) => setTimeout(resolve, pollMs))
   }
   throw new Error(
-    `${name}: published version could not be verified. Resume with release_tag.`,
+    `${name}: published version could not be verified. Approve its staged version on npmjs.com, then resume with release_tag.`,
     { cause: lastError },
   )
 }
