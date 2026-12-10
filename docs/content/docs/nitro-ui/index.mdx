@@ -73,7 +73,7 @@ Use your app's scripts instead when they perform these steps. A JavaScript reloa
 
 iOS uses Documents by default. The [iOS storage settings](/docs/configuration/ios#database-location) also apply to this adapter, including `NitroSQLite_DatabaseLocation` and `NitroSQLite_AppGroup`. Android stores persistent databases in the app's files directory and temporary SQLite files in its cache directory.
 
-macOS stores databases in an app-specific Application Support directory, named after the bundle identifier, and ignores `NitroSQLite_DatabaseLocation`. `NitroSQLite_AppGroup` still selects an app group container, but macOS returns that container's path without checking the app's entitlement, so a missing App Groups entitlement doesn't throw there. Earlier releases didn't support macOS, so the adapter doesn't look for databases that a build forced onto macOS stored in another directory.
+macOS stores databases in an app-specific Application Support directory, named after the bundle identifier, and ignores `NitroSQLite_DatabaseLocation`. `NitroSQLite_AppGroup` still selects an app group container. macOS returns its path without checking the App Groups entitlement, so an unavailable group doesn't throw during initialization; a sandboxed app without the entitlement fails when it opens a database there instead. Earlier releases didn't support macOS, so the adapter doesn't look for databases that a build forced onto macOS stored in another directory.
 
 In the repository example, edit `native-settings.json` to change the iOS location or app group. Run `bun run prepare:native` from `examples/nitro-ui`, then rebuild. The [database lifecycle guide](/docs/guides/database-lifecycle) explains relative locations and file migration.
 
