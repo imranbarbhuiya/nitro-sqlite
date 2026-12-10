@@ -1,6 +1,6 @@
 # NitroUI SQLite
 
-SQLite for NitroUI on iOS and Android. It shares its database operations, connection queues, transactions, prepared statements, result conversion, and SQLite amalgamation with `react-native-nitro-sqlite`.
+SQLite for NitroUI on iOS, Android, and macOS. It shares its database operations, connection queues, transactions, prepared statements, result conversion, and SQLite amalgamation with `react-native-nitro-sqlite`.
 
 SQLite stores a database in a file. Closing a connection releases the native handle but preserves that file. Reopening its name reads the same database. A relative `location` places the file below the platform database directory.
 
@@ -41,6 +41,8 @@ Node tests can import `nitro-sqlite/mock` after installing the optional `better-
 ## Storage and native builds
 
 iOS uses the app's Documents directory by default. Set `NitroSQLite_DatabaseLocation` to `ApplicationSupport` in Info.plist to use Application Support and migrate databases from Documents on access. `NitroSQLite_AppGroup` selects an entitled app group container instead. Each key falls back to its earlier `RNNitroSQLite_*` name when the neutral key is absent. The neutral key takes precedence when both are present. Invalid setting types, invalid locations, and unavailable app groups throw during initialization. These names select the same storage paths as the earlier keys.
+
+macOS uses an Application Support directory named after the bundle identifier and ignores `NitroSQLite_DatabaseLocation`. `NitroSQLite_AppGroup` still selects an app group container.
 
 Android uses `Context.filesDir` for persistent databases and `Context.cacheDir` for temporary SQLite files. Both paths belong to the app, independent of the current Activity.
 
