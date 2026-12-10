@@ -12,7 +12,7 @@ Install the 11.0.0 alpha from the `alpha` tag. Save exact versions: npm otherwis
 bun add --exact nitro-sqlite@alpha
 ```
 
-The [NitroUI installation guide](https://sqlite.margelo.com/docs/11.0-alpha/nitro-ui) covers adding the adapter to your app and rebuilding for iOS or Android. The [example app](https://sqlite.margelo.com/docs/11.0-alpha/nitro-ui#run-the-repository-example) uses the adapter directly from the checkout.
+The [NitroUI installation guide](https://sqlite.margelo.com/docs/11.0-alpha/nitro-ui) covers adding the adapter to your app and rebuilding for iOS, Android, or macOS. The [example app](https://sqlite.margelo.com/docs/11.0-alpha/nitro-ui#run-the-repository-example) uses the adapter directly from the checkout.
 
 The adapter includes SQLite, its native bindings, and the TypeScript API. Install only the adapter for your host. See [Supported platforms](https://sqlite.margelo.com/docs/11.0-alpha/supported-platforms) for React Native installation and usage.
 
@@ -42,7 +42,7 @@ Node tests can import `nitro-sqlite/mock` after installing the optional `better-
 
 iOS uses the app's Documents directory by default. Set `NitroSQLite_DatabaseLocation` to `ApplicationSupport` in Info.plist to use Application Support and migrate databases from Documents on access. `NitroSQLite_AppGroup` selects an entitled app group container instead. Each key falls back to its earlier `RNNitroSQLite_*` name when the neutral key is absent. The neutral key takes precedence when both are present. Invalid setting types, invalid locations, and unavailable app groups throw during initialization. These names select the same storage paths as the earlier keys.
 
-macOS uses an Application Support directory named after the bundle identifier and ignores `NitroSQLite_DatabaseLocation`. `NitroSQLite_AppGroup` still selects an app group container.
+macOS uses an Application Support directory named after the bundle identifier and ignores `NitroSQLite_DatabaseLocation`. `NitroSQLite_AppGroup` still selects an app group container, but macOS doesn't check the App Groups entitlement, so an unavailable group doesn't throw there.
 
 Android uses `Context.filesDir` for persistent databases and `Context.cacheDir` for temporary SQLite files. Both paths belong to the app, independent of the current Activity.
 
